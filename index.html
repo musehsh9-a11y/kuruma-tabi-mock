@@ -7,27 +7,28 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f6f7f8;color:#1a1a1a}
-.wrap{max-width:430px;margin:0 auto;background:#fff;min-height:100vh}
+.wrap{max-width:430px;margin:0 auto;background:#fff;min-height:100vh;padding-bottom:64px}
+.screen{display:none}.screen.on{display:block}
 .head{padding:14px 14px 8px}
 .title{font-size:17px;font-weight:700}
 .sub{font-size:12px;color:#666;margin-top:2px}
-.search{margin:10px 14px 0;padding:10px 12px;border:1px solid #ddd;border-radius:10px;background:#fff;font-size:14px;color:#999}
+.search{margin:10px 14px 0;padding:10px 12px;border:1px solid #ddd;border-radius:10px;font-size:14px;color:#999}
 .chips{display:flex;gap:6px;padding:10px 14px 0;flex-wrap:wrap}
 .chip{padding:6px 12px;border:1px solid #ddd;border-radius:999px;background:#fff;font-size:13px;cursor:pointer}
 .chip.on{background:#111;color:#fff;border-color:#111}
 .filters{display:flex;gap:14px;padding:10px 14px 0;font-size:13px;color:#666}
-.map{position:relative;height:320px;margin:12px 14px 0;border-radius:12px;border:1px solid #ddd;overflow:hidden;background:#eef3ea}
+.map{position:relative;height:300px;margin:12px 14px 0;border-radius:12px;border:1px solid #ddd;overflow:hidden;background:#eef3ea}
 .road{position:absolute;background:#fff;border:1px solid #ddd}
 .r1{left:-10%;top:58%;width:120%;height:14px;transform:rotate(-8deg)}
 .r2{left:62%;top:-10%;width:12px;height:120%;transform:rotate(10deg)}
 .r3{left:-10%;top:24%;width:120%;height:8px;transform:rotate(4deg)}
 .river{position:absolute;left:-10%;top:82%;width:120%;height:26px;background:#bcd8f5;transform:rotate(-3deg)}
-.pin{position:absolute;transform:translate(-50%,-100%);padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;color:#fff;white-space:nowrap;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.pin{position:absolute;transform:translate(-50%,-100%);padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;color:#fff;white-space:nowrap;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer}
 .pin.park{background:#2563eb}.pin.camp{background:#16a34a}.pin.onsen{background:#dc2626}.pin.rv{background:#9333ea}
 .loc{position:absolute;left:50%;top:52%;width:14px;height:14px;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 6px rgba(37,99,235,.25);transform:translate(-50%,-50%)}
 .mapbtn{position:absolute;right:10px;bottom:10px;padding:7px 12px;border-radius:999px;background:#fff;border:1px solid #ddd;font-size:12px}
-.list{padding:12px 14px 20px;display:flex;flex-direction:column;gap:8px}
-.card{padding:12px;border:1px solid #e3e3e3;border-radius:12px;background:#fff}
+.list{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.card{padding:12px;border:1px solid #e3e3e3;border-radius:12px;background:#fff;cursor:pointer}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .name{font-size:15px;font-weight:700}
 .dist{font-size:12px;color:#888;white-space:nowrap}
@@ -36,15 +37,37 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto
 .badge.free{color:#16a34a;border-color:#16a34a;font-weight:700}
 .meta{font-size:12px;color:#888;margin-top:7px;line-height:1.5}
 .photo{height:120px;border-radius:8px;margin-bottom:10px;display:flex;align-items:flex-end;padding:8px;color:#fff;font-size:11px}
+.photo.big{height:200px;border-radius:0;margin:0}
 .photo.park{background:linear-gradient(135deg,#93c5fd,#2563eb)}
 .photo.camp{background:linear-gradient(135deg,#86efac,#16a34a)}
 .photo.onsen{background:linear-gradient(135deg,#fca5a5,#dc2626)}
 .photo.rv{background:linear-gradient(135deg,#d8b4fe,#9333ea)}
-.note{padding:0 14px 24px;font-size:12px;color:#999}
+.back{padding:12px 14px 0;font-size:14px;color:#2563eb;cursor:pointer;background:none;border:none}
+.detail{padding:12px 14px}
+.detail h1{font-size:20px;margin:0}
+.price{font-size:22px;font-weight:700;margin-top:10px}
+.price small{font-size:12px;color:#888;font-weight:400}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+th,td{border-top:1px solid #eee;padding:10px 4px;text-align:left;vertical-align:top}
+th{width:34%;color:#666;font-weight:400}
+.btn{display:block;text-align:center;padding:12px;border-radius:10px;background:#111;color:#fff;text-decoration:none;font-size:14px;margin-top:14px}
+.btn.sub2{background:#fff;color:#111;border:1px solid #ddd}
+h2.sec{font-size:15px;margin:22px 14px 0}
+.linkrow{display:flex;justify-content:space-between;padding:13px 14px;border-top:1px solid #eee;font-size:14px;cursor:pointer}
+.linkrow span:last-child{color:#bbb}
+.note{padding:14px;font-size:12px;color:#999;line-height:1.6}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;display:flex;background:#fff;border-top:1px solid #e3e3e3}
+.nav button{flex:1;padding:10px 0 12px;background:none;border:none;font-size:12px;color:#888;cursor:pointer}
+.nav button.on{color:#111;font-weight:700}
+.sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:52px;width:calc(100% - 24px);max-width:406px;background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:14px;box-shadow:0 4px 20px rgba(0,0,0,.15);display:none}
+.sheet.on{display:block}
 </style>
 </head>
 <body>
 <div class="wrap">
+
+<!-- トップ（地図） -->
+<div class="screen on" id="scr-top">
   <div class="head">
     <div class="title">節約車旅マップ</div>
     <div class="sub">無料スポットを中心に、有料の場所も料金と確認日つきで全部出す。</div>
@@ -73,30 +96,191 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto
     <button class="mapbtn">現在地</button>
   </div>
   <div class="list" id="list">
-    <div class="card" data-cat="park"><div class="photo park">道の駅 ○○ の写真（ダミー） ・ 撮影者クレジット</div>
+    <div class="card" data-cat="park" onclick="show('scr-detail')">
+      <div class="photo park">道の駅 ○○ の写真（ダミー）・撮影者クレジット</div>
       <div class="row"><div class="name">道の駅 ○○</div><div class="dist">現在地から 1.2km</div></div>
       <div class="badges"><span class="badge free">駐車無料</span><span class="badge">24時間トイレ</span><span class="badge">普通車 80台</span></div>
       <div class="meta">○○県○○市 ・ 車中泊の可否は公式未確認</div>
     </div>
-    <div class="card" data-cat="camp"><div class="photo camp">○○キャンプ場 の写真（ダミー） ・ 撮影者クレジット</div>
+    <div class="card" data-cat="camp" onclick="show('scr-detail')">
+      <div class="photo camp">○○キャンプ場 の写真（ダミー）・撮影者クレジット</div>
       <div class="row"><div class="name">○○キャンプ場</div><div class="dist">現在地から 4.8km</div></div>
       <div class="badges"><span class="badge free">無料</span><span class="badge">トイレあり</span><span class="badge">シャワーなし</span></div>
       <div class="meta">○○県○○町 ・ 料金確認日 2026-12-22（公式）</div>
     </div>
-    <div class="card" data-cat="onsen"><div class="photo onsen">○○温泉 の写真（ダミー） ・ 撮影者クレジット</div>
+    <div class="card" data-cat="onsen" onclick="show('scr-detail')">
+      <div class="photo onsen">○○温泉 の写真（ダミー）・撮影者クレジット</div>
       <div class="row"><div class="name">○○温泉 日帰り入浴</div><div class="dist">現在地から 6.1km</div></div>
       <div class="badges"><span class="badge">大人 600円</span><span class="badge">駐車場あり</span><span class="badge">10:00–21:00</span></div>
       <div class="meta">○○県○○市 ・ 料金確認日 2026-12-22（公式）</div>
     </div>
-    <div class="card" data-cat="rv"><div class="photo rv">RVパーク ○○ の写真（ダミー） ・ 撮影者クレジット</div>
+    <div class="card" data-cat="rv" onclick="show('scr-detail')">
+      <div class="photo rv">RVパーク ○○ の写真（ダミー）・撮影者クレジット</div>
       <div class="row"><div class="name">RVパーク ○○</div><div class="dist">現在地から 9.3km</div></div>
       <div class="badges"><span class="badge">1泊 2,000円</span><span class="badge">車中泊OK</span><span class="badge">電源あり</span></div>
       <div class="meta">○○県○○市 ・ 日本RV協会認定</div>
     </div>
   </div>
-  <div class="note">UIモックです。施設名・料金はダミーです。</div>
 </div>
+
+<!-- スポット詳細 -->
+<div class="screen" id="scr-detail">
+  <button class="back" onclick="show('scr-top')">‹ 戻る</button>
+  <div class="photo big camp" style="margin-top:10px">○○キャンプ場 の写真（ダミー）・撮影者クレジット</div>
+  <div class="detail">
+    <h1>○○キャンプ場</h1>
+    <div class="badges"><span class="badge free">無料</span><span class="badge">トイレあり</span><span class="badge">車中泊OK</span></div>
+    <div class="price">無料 <small>料金確認日 2026-12-22（公式サイト）</small></div>
+    <table>
+      <tr><th>住所</th><td>○○県○○町○○ 123</td></tr>
+      <tr><th>営業期間</th><td>通年（冬季は水道凍結）</td></tr>
+      <tr><th>設備</th><td>トイレ、水道、炊事場。シャワーなし、電源なし</td></tr>
+      <tr><th>駐車</th><td>普通車 30台、無料</td></tr>
+      <tr><th>近くの温泉</th><td>○○温泉（車で8分、大人600円）</td></tr>
+      <tr><th>最寄りIC</th><td>○○ICから12km</td></tr>
+    </table>
+    <a class="btn" href="#" onclick="return false">公式サイトを見る</a>
+    <a class="btn sub2" href="#" onclick="return false">ここまでの高速料金を計算</a>
+    <a class="btn sub2" href="#" onclick="return false">お気に入りに追加</a>
+    <div class="note">料金・営業時間は確認日時点の情報です。最新情報は公式サイトでご確認ください。間違いを見つけたら修正依頼から教えてください。</div>
+  </div>
+  <h2 class="sec">周辺スポット</h2>
+  <div class="list">
+    <div class="card" onclick="show('scr-detail')">
+      <div class="row"><div class="name">○○温泉 日帰り入浴</div><div class="dist">3.2km</div></div>
+      <div class="badges"><span class="badge">大人 600円</span><span class="badge">駐車場あり</span></div>
+    </div>
+    <div class="card" onclick="show('scr-detail')">
+      <div class="row"><div class="name">道の駅 ○○</div><div class="dist">5.0km</div></div>
+      <div class="badges"><span class="badge free">駐車無料</span><span class="badge">24時間トイレ</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- エリア一覧 -->
+<div class="screen" id="scr-area">
+  <div class="head">
+    <div class="title">エリアから探す</div>
+    <div class="sub">都道府県・市区町村ごとに、無料スポットを中心に一覧表示。</div>
+  </div>
+  <h2 class="sec">○○県</h2>
+  <div style="margin-top:8px">
+    <div class="linkrow" onclick="show('scr-arealist')"><span>○○市の無料駐車場</span><span>23件 ›</span></div>
+    <div class="linkrow" onclick="show('scr-arealist')"><span>○○市のキャンプ場</span><span>8件 ›</span></div>
+    <div class="linkrow" onclick="show('scr-arealist')"><span>○○市の温泉・銭湯</span><span>14件 ›</span></div>
+    <div class="linkrow" onclick="show('scr-arealist')"><span>○○町の無料キャンプ場</span><span>3件 ›</span></div>
+  </div>
+  <h2 class="sec">カテゴリから探す</h2>
+  <div style="margin-top:8px">
+    <div class="linkrow" onclick="show('scr-arealist')"><span>全国の無料キャンプ場</span><span>›</span></div>
+    <div class="linkrow" onclick="show('scr-arealist')"><span>全国の道の駅</span><span>1,234駅 ›</span></div>
+    <div class="linkrow" onclick="show('scr-arealist')"><span>全国のRVパーク</span><span>769件 ›</span></div>
+  </div>
+</div>
+
+<!-- エリア一覧（市区町村×カテゴリ） -->
+<div class="screen" id="scr-arealist">
+  <button class="back" onclick="show('scr-area')">‹ エリア一覧へ</button>
+  <div class="head">
+    <div class="title">○○市の無料駐車場</div>
+    <div class="sub">23件。料金と確認日つき。有料の駐車場も料金明記で掲載。</div>
+  </div>
+  <div class="chips">
+    <button class="chip on">無料のみ</button>
+    <button class="chip">すべて</button>
+    <button class="chip">24時間</button>
+  </div>
+  <div class="list">
+    <div class="card" onclick="show('scr-detail')">
+      <div class="row"><div class="name">道の駅 ○○</div><div class="dist">普通車 80台</div></div>
+      <div class="badges"><span class="badge free">駐車無料</span><span class="badge">24時間トイレ</span></div>
+      <div class="meta">○○県○○市 ・ 料金確認日 2026-12-22</div>
+    </div>
+    <div class="card" onclick="show('scr-detail')">
+      <div class="row"><div class="name">○○公園 駐車場</div><div class="dist">普通車 40台</div></div>
+      <div class="badges"><span class="badge free">駐車無料</span><span class="badge">8:00–18:00</span></div>
+      <div class="meta">○○県○○市 ・ 料金確認日 2026-12-22（市公式）</div>
+    </div>
+    <div class="card" onclick="show('scr-detail')">
+      <div class="row"><div class="name">○○市営駐車場</div><div class="dist">普通車 120台</div></div>
+      <div class="badges"><span class="badge">1時間 200円</span><span class="badge">24時間</span></div>
+      <div class="meta">○○県○○市 ・ 料金確認日 2026-12-22（市公式）</div>
+    </div>
+  </div>
+  <div style="padding:0 14px"><a class="btn sub2" href="#" onclick="show('scr-top');return false">地図で見る</a></div>
+</div>
+
+<!-- お気に入り -->
+<div class="screen" id="scr-fav">
+  <div class="head">
+    <div class="title">お気に入り</div>
+    <div class="sub">この端末に保存されます。アカウント登録は不要です。</div>
+  </div>
+  <div class="list">
+    <div class="card" onclick="show('scr-detail')">
+      <div class="row"><div class="name">○○キャンプ場</div><div class="dist">○○県</div></div>
+      <div class="badges"><span class="badge free">無料</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- その他 -->
+<div class="screen" id="scr-more">
+  <div class="head"><div class="title">その他</div></div>
+  <div style="margin-top:8px">
+    <div class="linkrow" onclick="show('scr-about')"><span>このサイトについて</span><span>›</span></div>
+    <div class="linkrow" onclick="show('scr-about')"><span>料金の確認方法・データ出典</span><span>›</span></div>
+    <div class="linkrow" onclick="show('scr-about')"><span>修正依頼・お問い合わせ</span><span>›</span></div>
+    <div class="linkrow" onclick="show('scr-about')"><span>プライバシーポリシー</span><span>›</span></div>
+  </div>
+</div>
+
+<!-- このサイトについて -->
+<div class="screen" id="scr-about">
+  <button class="back" onclick="show('scr-more')">‹ 戻る</button>
+  <div class="detail">
+    <h1 style="font-size:18px">このサイトについて</h1>
+    <div class="note" style="padding:12px 0">
+      節約車旅マップは、無料で停められる駐車場・無料キャンプ場を中心に、温泉・銭湯、RVパーク、道の駅を料金と確認日つきで紹介するサイトです。有料の場所も料金を明記して掲載します。<br><br>
+      料金は公式サイト・自治体の公開情報で確認し、確認日を表示しています。確認できていない料金は「不明」と表示します。<br><br>
+      データ出典：OpenStreetMap、自治体オープンデータ、国土交通省 道の駅一覧ほか。写真は撮影者クレジット付きで掲載しています。
+    </div>
+  </div>
+</div>
+
+</div>
+
+<!-- ピンタップ時の概要シート -->
+<div class="sheet" id="sheet">
+  <div class="row"><div class="name" id="sheet-name">道の駅 ○○</div><div class="dist">1.2km</div></div>
+  <div class="badges"><span class="badge free">駐車無料</span><span class="badge">24時間トイレ</span></div>
+  <a class="btn" href="#" onclick="hideSheet();show('scr-detail');return false">詳細を見る</a>
+</div>
+
+<div class="nav">
+  <button class="on" data-scr="scr-top" onclick="show('scr-top')">地図</button>
+  <button data-scr="scr-area" onclick="show('scr-area')">エリア</button>
+  <button data-scr="scr-fav" onclick="show('scr-fav')">お気に入り</button>
+  <button data-scr="scr-more" onclick="show('scr-more')">その他</button>
+</div>
+
 <script>
+function show(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id)});
+  document.querySelectorAll('.nav button').forEach(function(b){
+    b.classList.toggle('on',b.dataset.scr===id ||
+      (id==='scr-arealist'&&b.dataset.scr==='scr-area') ||
+      (id==='scr-about'&&b.dataset.scr==='scr-more'));
+  });
+  window.scrollTo(0,0);
+}
+function hideSheet(){document.getElementById('sheet').classList.remove('on')}
+document.querySelectorAll('.pin').forEach(function(p){
+  p.addEventListener('click',function(){
+    document.getElementById('sheet-name').textContent=p.textContent;
+    document.getElementById('sheet').classList.add('on');
+  });
+});
 document.querySelectorAll('#chips .chip').forEach(function(b){
   b.addEventListener('click',function(){
     document.querySelectorAll('#chips .chip').forEach(function(x){x.classList.remove('on')});

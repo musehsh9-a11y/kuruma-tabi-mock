@@ -35,6 +35,11 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto
 .badge{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid #ddd;color:#666}
 .badge.free{color:#16a34a;border-color:#16a34a;font-weight:700}
 .meta{font-size:12px;color:#888;margin-top:7px;line-height:1.5}
+.photo{height:120px;border-radius:8px;margin-bottom:10px;display:flex;align-items:flex-end;padding:8px;color:#fff;font-size:11px}
+.photo.park{background:linear-gradient(135deg,#93c5fd,#2563eb)}
+.photo.camp{background:linear-gradient(135deg,#86efac,#16a34a)}
+.photo.onsen{background:linear-gradient(135deg,#fca5a5,#dc2626)}
+.photo.rv{background:linear-gradient(135deg,#d8b4fe,#9333ea)}
 .note{padding:0 14px 24px;font-size:12px;color:#999}
 </style>
 </head>
@@ -68,22 +73,22 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto
     <button class="mapbtn">現在地</button>
   </div>
   <div class="list" id="list">
-    <div class="card" data-cat="park">
+    <div class="card" data-cat="park"><div class="photo park">道の駅 ○○ の写真（ダミー） ・ 撮影者クレジット</div>
       <div class="row"><div class="name">道の駅 ○○</div><div class="dist">現在地から 1.2km</div></div>
       <div class="badges"><span class="badge free">駐車無料</span><span class="badge">24時間トイレ</span><span class="badge">普通車 80台</span></div>
       <div class="meta">○○県○○市 ・ 車中泊の可否は公式未確認</div>
     </div>
-    <div class="card" data-cat="camp">
+    <div class="card" data-cat="camp"><div class="photo camp">○○キャンプ場 の写真（ダミー） ・ 撮影者クレジット</div>
       <div class="row"><div class="name">○○キャンプ場</div><div class="dist">現在地から 4.8km</div></div>
       <div class="badges"><span class="badge free">無料</span><span class="badge">トイレあり</span><span class="badge">シャワーなし</span></div>
       <div class="meta">○○県○○町 ・ 料金確認日 2026-12-22（公式）</div>
     </div>
-    <div class="card" data-cat="onsen">
+    <div class="card" data-cat="onsen"><div class="photo onsen">○○温泉 の写真（ダミー） ・ 撮影者クレジット</div>
       <div class="row"><div class="name">○○温泉 日帰り入浴</div><div class="dist">現在地から 6.1km</div></div>
       <div class="badges"><span class="badge">大人 600円</span><span class="badge">駐車場あり</span><span class="badge">10:00–21:00</span></div>
       <div class="meta">○○県○○市 ・ 料金確認日 2026-12-22（公式）</div>
     </div>
-    <div class="card" data-cat="rv">
+    <div class="card" data-cat="rv"><div class="photo rv">RVパーク ○○ の写真（ダミー） ・ 撮影者クレジット</div>
       <div class="row"><div class="name">RVパーク ○○</div><div class="dist">現在地から 9.3km</div></div>
       <div class="badges"><span class="badge">1泊 2,000円</span><span class="badge">車中泊OK</span><span class="badge">電源あり</span></div>
       <div class="meta">○○県○○市 ・ 日本RV協会認定</div>
